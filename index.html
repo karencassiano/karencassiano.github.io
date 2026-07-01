@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- PAGE SETTINGS -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web App Page</title>
+
+    <!-- CSS LINKS -->
+    <link rel="stylesheet" href="stilo.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+</head>
+
+<body>
+
+       <!-- NAVIGATION MENU-CLICKMENU  -->
+    <div id="homePage">
+
+        <nav class="navbar">
+            <div class="logo">
+                <h1><img src="LOGO.png" alt="YGBOX logo"></h1>
+            </div>
+
+           <div class="menu">
+         <a href="#" onclick="openPTBooking(); return false;">PT</a>
+         <a href="#" onclick="document.getElementById('bookSection').scrollIntoView({behavior:'smooth'}); return false;">Book</a>
+         <a href="#" onclick="openLoyalty(); return false;">Loyalty</a>
+         <a href="#" onclick="openProfile()">Profile</a>
+         <a href="#" class="book-btn" onclick="openContact(); return false;">Contact us</a>
+
+     </div>
+        </nav>
+
+        <!-- MAIN PAGE OF THE GYM IMAGE MESSAGE  -->
+        <div class="img-section">
+            <div class="headline">
+                <h2>WELCOME TO YOUR GYM BOX</h2>
+                <p><b>24 HRS</b></p>
+
+                <h3>"In a city that never stops, your workout is your sanctuary. At Your Gym Box,
+                    train anytime in your own space, with a personal trainer, or following our
+                    expertly designed exercise programs-crafted to inspire, energize, and elevate your day."
+                </h3>
+
+                <p>Pay-As-You-Go</p>
+            </div>
+        </div>
+
+        <!-- BOOKING SECTION -->
+        <div class="book" id="bookSection">
+            <h2>Book a Box</h2>
+            <h2>Each booking is for a 1-hour session</h2>
+
+            <!-- LOYALTY MESSAGE -->
+            <p id="loyaltyReward" style="color:gold;font-weight: bold;"></p>
+
+             <input type="hidden" id="location">
+
+          
+            <p id="selectedLocationText">Selected location: none</p>
+
+            <!-- LOCATION GYM-->
+            <div class="booking-row">
+                <label for="locationSelect">Choose Gym</label>
+
+                <select id="locationSelect" onchange="updateLocationFromSelect()">
+                    <option value="">Select a location</option>
+                    <option value="Camden Town">Camden Town</option>
+                    <option value="Canary Wharf">Canary Wharf</option>
+                    <option value="Mayfair">Mayfair</option>
+                    <option value="Islington">Islington</option>
+                    <option value="Stratford">Stratford</option>
+                    <option value="Wimbledon">Wimbledon</option>
+                </select>
+            </div>
+
+            <!-- DATE, TIME AND BOOKING BUTTON -->
+            <div class="booking-row">
+                <label for="date">Select Date</label>
+                <input type="date" id="date">
+
+                <label for="time">Select Time</label>
+
+                <select id="time">
+                    <option value="">Select time</option>
+                    <option value="01:00">01:00</option>
+                    <option value="02:00">02:00</option>
+                    <option value="03:00">03:00</option>
+                    <option value="04:00">04:00</option>
+                    <option value="05:00">05:00</option>
+                    <option value="06:00" id="time1">06:00</option>
+                    <option value="07:00">07:00</option>
+                    <option value="08:00">08:00</option>
+                    <option value="09:00">09:00</option>
+                    <option value="10:00">10:00</option>
+                    <option value="11:00" id="time2">11:00</option>
+                    <option value="12:00">12:00</option>
+                    <option value="13:00">13:00</option>
+                    <option value="14:00">14:00</option>
+                    <option value="15:00" id="time3">15:00</option>
+                    <option value="16:00">16:00</option>
+                    <option value="17:00" id="time4">17:00</option>
+                    <option value="18:00">18:00</option>
+                    <option value="19:00">19:00</option>
+                    <option value="20:00">20:00</option>
+                    <option value="21:00">21:00</option>
+                    <option value="22:00" id="time5">22:00</option>
+                    <option value="23:00">23:00</option>
+                    <option value="00:00">00:00</option>
+                </select>
+
+                <button type="button" onclick="bookBox()">Book Now</button>
+            </div>
+
+            <!-- BOOKING CONFIRMATION MESSAGE -->
+            <p id="bookingConfirmation"></p>
+            <div id="qrCode"></div>
+        </div>
+
+        <!-- PAYMENT SECTION -->
+        <div id="paymentSection" class="payment-section" style="display:none;">
+            <h2>Payment</h2>
+            <p>1-hour box session: £10</p>
+
+            <label for="cardName">Name on Card</label>
+            <input type="text" id="cardName" placeholder="Name on card">
+
+            <label for="cardNumber">Card Number</label>
+            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456">
+
+            <label for="expiryDate">Expiry Date</label>
+            <input type="text" id="expiryDate" placeholder="MM/YY">
+
+            <button type="button" onclick="payNow()">Pay Now</button>
+
+            <p id="paymentConfirmation"></p>
+        </div>
+
+        <!-- LOCATIONS SECTION -->
+         <section class ="locations">
+       <h3> BOX LOCATIONS </h3>
+
+             <div class="location-list">
+             <button onclick="showLocation('camden')">Camden Town</button>
+             <button onclick="showLocation('canary')">Canary Wharf</button>
+             <button onclick="showLocation('mayfair')">Mayfair</button>
+             <button onclick="showLocation('islington')">Islington</button>
+             <button onclick="showLocation('stratford')">Stratford</button>
+             <button onclick="showLocation('wimbledon')">Wimbledon</button>
+
+       <div id="locationImage" class ="location-image"></div>
+
+        <!-- YOUR BOX SECTION -->
+        <section class="your-box-section">
+            <h5>YOUR BOX</h5>
+
+            <div class="your-box-grid">
+
+                <!-- GYM IMAGE SESSION -->
+               <div class="your-box-card" onclick="openBoxInfo('resistance')">
+                    <img src="girl-gym.jpg" alt="Resistance Area">
+                    <h3>Resistance Machine Area</h3>
+                    <p>Train with a wide range of resistance machines in a private and comfortable environment.</p>
+                </div>
+
+               <div class="your-box-card" onclick="openBoxInfo('stretching')">
+                    <img src="stretching.jpg" alt="Stretching Area">
+                    <h3>Stretching Area</h3>
+                    <p>A calm area to improve flexibility, mobility, and recovery before or after training.</p>
+                </div>
+
+               <div class="your-box-card" onclick="openBoxInfo('weights')">
+                    <img src="dumbell.jpg" alt="Free Weights">
+                    <h3>Free Weights</h3>
+                    <p>Build strength with a full selection of dumbbells and free-weight equipment.</p>
+               </div>
+
+               <div class="your-box-card" onclick="openBoxInfo('cardio')">
+                    <img src="cv.jpg" alt="Cardio Area">
+                    <h3>Cardio Area</h3>
+                    <p>Boost endurance and fitness with treadmills and cardio-focused equipment.</p>
+                </div>
+
+               <div class="your-box-card" onclick="openBoxInfo('programme')">
+                    <img src="front-view-woman-doing-sport-with-stats.jpg" alt="Programme">
+                    <h3>Programme</h3>
+                    <p>Structured training programmes designed to guide and support every workout.</p>
+                </div>
+
+             <div class="your-box-card" onclick="openBoxInfo('box')">
+                    <img src="door.jpg" alt="Box Area">
+                    <h3>Box Area</h3>
+                    <p>Your own dedicated training box for focused sessions and privacy.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PERSONAL TRAINERS SECTION -->
+        <section>
+            <h4>OUR PERSONAL TRAINERS</h4>
+
+            <div class="pt">
+           
+                <div class="cardpt">
+                    <img src="catiapt.jpg" alt="Catia Personal Trainer">
+                    <h3>Catia Personal Trainer</h3>
+                    <p>Catia's expertise in performance training, paired with her compassionate approach, will help you push past your limits.</p>
+
+                    <button class="pt-book-btn" onclick="openPTBooking()">Book Personal Trainer</button>
+                </div>
+
+                <div class="cardpt">
+                    <img src="jonpt.jpg" alt="Jon Personal Trainer">
+                    <h3>Jon Personal Trainer</h3>
+                    <p>Whether it's endurance training, improving athletic performance, or losing weight, Jon will push you to reach your full potential.</p>
+
+                    <button class="pt-book-btn" onclick="openPTBooking()">Book Personal Trainer</button>
+                </div>
+
+                <div class="cardpt">
+                    <img src="clarept.jpg" alt="Claire Personal Trainer">
+                    <h3>Claire Personal Trainer</h3>
+                    <p>As a resistance training specialist, Claire tailors every movement and exercise to match each client's biomechanics.</p>
+                    <button class="pt-book-btn" onclick="openPTBooking()">Book Personal Trainer</button>
+                </div>
+
+                <div class="cardpt">
+                    <img src="lucaspt.jpg" alt="Lucas Personal Trainer">
+                    <h3>Lucas Personal Trainer</h3>
+                    <p>Lucas has over 10 years of experience in the health and fitness industry. His passion and experience drive him to help clients unlock their potential.</p>
+
+                    <button class="pt-book-btn" onclick="openPTBooking()">Book Personal Trainer</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- MEALS SECTION -->
+        <section class="meal-section">
+            <h5>OUR MEALS</h5>
+            <p>Our delicious meals available to order in our locations.</p>
+            
+            <a href="#" class="menu-btn" onclick="openMenu()">View Menu</a>
+
+            <div class="meal">
+                <div class="cardmeal"><img src="salmon1.jpg" alt="Meal 1"></div>
+                <div class="cardmeal"><img src="salad.jpg" alt="Meal 2"></div>
+                <div class="cardmeal"><img src="sea.jpg" alt="Meal 3"></div>
+                <div class="cardmeal"><img src="mix.jpg" alt="Meal 4"></div>
+                <div class="cardmeal"><img src="slamon.jpg" alt="Meal 5"></div>
+            </div>
+        </section>
+
+    </div>
+</div>
+
+
+     <!-- LOYALTY PAGE -->
+<div id="loyaltyPage" style="display:none; background:black; color:white; min-height:100vh; padding:80px 30px;">
+
+  <section class="loyalty-section">
+
+    <h1>Our Loyalty Programme</h1>
+
+    <p>
+      Join our loyalty programme and earn rewards every time you book your gym box.
+    </p>
+
+    <div class="loyalty-levels">
+
+      <div class="loyalty-card bronze">
+        <h3>Bronze</h3>
+        <p>Complete 5 bookings</p>
+        <p>Get 20% off your next booking</p>
+      </div>
+
+      <div class="loyalty-card silver">
+        <h3>Silver</h3>
+        <p>Complete 10 bookings</p>
+        <p>Unlock 1 free box session</p>
+      </div>
+
+      <div class="loyalty-card gold">
+        <h3>Gold</h3>
+        <p>Complete 20 bookings</p>
+        <p>Unlock 2 free box sessions</p>
+      </div>
+
+    </div>
+
+    <div class="join-loyalty">
+      <h2 style="color:white;">Join Loyalty</h2>
+
+      <input type="text" id="loyaltyName" placeholder="Full name">
+      <input type="email" id="loyaltyEmail" placeholder="Email address">
+
+      <button type="button" onclick="joinLoyalty()">Join Loyalty Programme</button>
+
+      <p id="loyaltyJoinMessage"></p>
+    </div>
+
+    <button class="back-btn" onclick="goHome()">Back to Home</button>
+
+  </section>
+
+</div>
+
+<!-- CONTACT PAGE -->
+<div id="contactPage" style="display:none; background:black; color:white; min-height:100vh; padding:80px 30px;">
+
+<section class="contact-section">
+
+<h1>Contact YGBOX</h1>
+
+<p>
+Have a question about bookings, personal training or our gym boxes?
+Send us a message and our team will get back to you as soon as possible.
+</p>
+
+<input type="text" id="contactName" placeholder="Your Name">
+<input type="email" id="contactEmail" placeholder="Your Email">
+<input type="tel" id="contactPhone" placeholder="Contact Number">
+<textarea id="contactMessage" placeholder="Your Message"></textarea>
+<button onclick="sendMessage()">Send Message</button>
+<p id="contactConfirmation"></p>
+<button class="back-btn" onclick="goHome()">Back to Home</button>
+
+</section>
+
+</div>
+   
+<!-- ABOUT US   -->
+<div id="aboutPage" style="display:none; background:black; color:white; min-height:100vh; padding:80px 30px;">
+
+<section class="about-section">
+
+<h1>ABOUT YGBOX</h1>
+<p>
+<strong>YGBOX  Your Gym Box</strong> New way of training designed for people who want flexibility, privacy and convenience. 
+Instead of crowded gyms and long-term memberships, YGBOX offers fully equipped private gym boxes that can be booked instantly whenever you want to train.
+</p>
+<p>
+Our spaces are available <strong>24 hours a day</strong>, giving members the freedom to work out on their own schedule. 
+There are <strong>no memberships or contracts</strong> Simply book your gym box when you need it and enjoy a private training environment.
+</p>
+<p>
+Each YGBOX provides exclusive access to a complete workout space equipped with professional strength and cardio equipment. 
+You can train alone, follow guided programmes or book a session with a personal trainer.
+</p>
+<h2>How YGBOX Works</h2>
+<ul>
+<li>
+<strong>Book Anytime:</strong> Reserve your private gym box easily through the platform for a one-hour training session.
+</li>
+
+<li>
+<strong>Secure Access:</strong> After payment, you receive a unique QR code which allows you to unlock and access your gym box securely.
+</li>
+<li>
+<strong>Train Solo or With Friends:</strong> You can train alone or book a group session. 
+Group access is available for up to <strong>8 people</strong> with a different pricing option.
+</li>
+<li>
+<strong>Private Environment:</strong> Each gym box is designed to provide a comfortable and distraction-free training space without the crowds of traditional gyms.
+</li>
+<li>
+<strong>Professional Equipment:</strong> Every YGBOX includes equipment such as squat racks, benches, dumbbells, kettlebells and functional training tools.
+</li>
+</ul>
+<p>
+YGBOX is built for modern lifestyles — a flexible fitness solution that allows you to train anytime, privately, and on your own terms.
+</p>
+<button class="back-btn" onclick="goHome()">Back to Home</button>
+
+</section>
+
+</div>
+      <!-- PERSONAL TRAINER BOOKING MODAL -->
+         <div id="ptBookingModal" class="pt-modal">
+
+            <div class="pt-modal-content">
+
+             <span class="close-pt" onclick="closePTBooking()">&times;</span>
+
+               <h2>Book a Personal Trainer</h2>
+
+            <label for="trainerSelect">Choose Trainer</label>
+            <select id="trainerSelect">
+            <option value="">Select trainer</option>
+            <option value="Catia">Catia</option>
+            <option value="Jon">Jon</option>
+            <option value="Claire">Claire</option>
+            <option value="Lucas">Lucas</option>
+        </select>
+
+    <label for="ptLocation">Choose Location</label>
+    <select id="ptLocation">
+      <option value="">Select location</option>
+      <option value="Camden Town">Camden Town</option>
+      <option value="Canary Wharf">Canary Wharf</option>
+      <option value="Mayfair">Mayfair</option>
+      <option value="Islington">Islington</option>
+      <option value="Stratford">Stratford</option>
+      <option value="Wimbledon">Wimbledon</option>
+    </select>
+
+    <label for="ptDate">Select Date</label>
+    <input type="date" id="ptDate">
+
+    <label for="ptTime">Select Time</label>
+    <select id="ptTime">
+      <option value="">Select time</option>
+      <option value="08:00">08:00</option>
+      <option value="09:00">09:00</option>
+      <option value="10:00">10:00</option>
+      <option value="11:00">11:00</option>
+      <option value="12:00">12:00</option>
+      <option value="13:00">13:00</option>
+      <option value="14:00">14:00</option>
+      <option value="15:00">15:00</option>
+      <option value="16:00">16:00</option>
+      <option value="17:00">17:00</option>
+      <option value="18:00">18:00</option>
+      <option value="19:00">19:00</option>
+      <option value="20:00">20:00</option>
+    </select>
+
+    <button type="button" onclick="bookPT()">Book PT</button>
+
+    <p id="ptConfirmation"></p>
+
+  </div>
+
+</div>
+
+
+       <!-- FOOD MENU MODEL -->
+       <div id="menuCard" class="menu-card">
+
+      <div class="menu-choice">
+        <span class="close-menu" onclick="closeMenu()">&times;</span>
+    <img src="menuchoice.jpg" alt="Gym Food Menu">
+  </div>
+
+</div>
+
+
+<!-- PROFILE MODEL -->
+<div id="profileModel" class="profile-model">
+
+  <div class="profile-card">
+
+    <span class="close-profile" onclick="closeProfile()">&times;</span>
+
+    <h2>My Profile</h2>
+
+    <!-- LOGIN AND REGISTER SECTION -->
+    <div id="loginSection">
+
+      <h3>Welcome</h3>
+      <p>Log in or register to book your session.</p>
+
+      <input type="text" id="loginName" placeholder="Enter your name">
+      <input type="email" id="loginEmail" placeholder="Enter your email">
+
+      <button type="button" onclick="loginUser()">Log In</button>
+      <button type="button" onclick="loginUser()">Register</button>
+
+      <p class="or-text">or continue with</p>
+
+      <button type="button" class="social-login" onclick="loginWithApple()"> Apple ID</button>
+      <button type="button" class="social-login" onclick="loginWithGoogle()">Google</button>
+
+    </div>
+
+
+    <!-- PROFILE CONTENT AFTER LOGIN -->
+    <div id="profileContent" style="display:none;">
+
+      <div class="profile-person" id="profileInitial">YG</div>
+
+      <h3 id="profileName">Guest Member</h3>
+
+      <p class="member-type">Pay-As-You-Go Member</p>
+
+      <div class="profile-info">
+
+        <h3>Welcome Back</h3>
+
+        <p><b>Membership:</b> Pay-As-You-Go</p>
+        <p><b>Last Booking:</b> 1-hour box session</p>
+        <p><b>Loyalty Level:</b> Bronze</p>
+
+        <!-- BOOKING INFORMATION -->
+        <div id="userBookingInfo" style="margin-top:20px;">
+
+          <p><b>Your Next Booking:</b></p>
+          <p id="userBookingDetails">No booking yet</p>
+
+          <button onclick="cancelBooking()" id="cancelBookingBtn" style="display:none;">
+            Cancel Booking
+          </button>
+
+        </div>
+
+      </div>
+
+      <button type="button" onclick="closeProfile()">Back to Home</button>
+
+    </div>
+
+  </div>
+
+</div>
+<footer class="buttom">
+
+    <div class="buttom-container">
+
+    <div class="buttom-links">
+
+
+    </div>
+
+    <div class = "box-about">
+       <a href="#" onclick="openAbout(); return false;">ABOUT US</a>
+    </div>
+
+    <div class ="buttom-footer">
+
+  
+    </div>
+
+<fotter>
+<a href="https://api.whatsapp.com/send?phone=554407785857612&text=Hi" 
+class="whatsapp-btn" 
+target="_blank">
+<img src="whatsapp.png" alt="WhatsApp">
+</a>
+</fotter>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js.jsscript.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,810 @@
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;600;700&fami ly=Science+Gothic:wght@300;400;600;700&display=swap');
+
+/* GENERAL SETTINGS */
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+padding:0 40px;
+background:#050505;
+font-family:"Science Gothic",sans-serif;
+color:white;
+}
+
+/* GENERAL SECTIONS */
+section{
+padding:60px 40px;
+}
+section h2,
+section h4,
+section h5{
+font-size:30px;
+letter-spacing:2px;
+margin-bottom:30px;
+text-transform:uppercase;
+text-align:left;
+}
+
+/*  MAIN IMAGE TEXT */
+.headline{
+position:absolute;
+top: 40%;
+left:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+max-width:900px;
+color:white;
+}
+
+.headline h2{
+font-size:60px;
+margin-bottom:10px;
+}
+
+.headline p{
+font-size:58px;
+margin:10px 0;
+}
+
+.headline h3{
+font-size:28px;
+font-weight:400;
+line-height:1.5;
+}
+
+/* NAVBAR */
+.navbar{
+display:flex;
+height:120px;
+background:#f5f2ee;
+align-items:center;
+position:sticky;
+top:0;
+z-index:1000;
+}
+.navbar{
+box-shadow:0 4px 15px rgba(0,0,0,0.3);
+}
+.logo{
+flex:20%;
+text-align:center;
+}
+
+.menu{
+flex:80%;
+text-align:right;
+padding:0 40px;
+}
+
+.menu a{
+color:#222;
+text-decoration:none;
+font-size:18px;
+padding:20px 16px;
+}
+
+.menu a:hover{
+color:#b34747;
+border-top:4px solid #e07a7a;
+}
+
+/* CONTACT BUTTON */
+.book-btn{
+padding:12px 18px;
+border-radius:8px;
+background:#e46f6f;
+color:white;
+}
+
+/* MAIN IMAGE */
+.img-section{
+background-image:url("ygb2.jpg");
+background-size:cover;
+background-position:center;
+height:850px;
+position:relative;
+}
+
+/* BOOK SECTION */
+
+.book{
+padding:50px 20px;
+background:rgb(41, 40, 40);
+text-align:center;
+}
+
+.book h2{
+font-size:34px;
+margin-bottom:15px;
+}
+
+.booking-row{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:15px;
+flex-wrap:wrap;
+margin-top:20px;
+}
+
+.booking-row label{
+font-size:16px;
+margin-right:5px;
+}
+
+#locationSelect,
+#time,
+#date{
+padding:12px;
+font-size:18px;
+width:220px;
+border-radius:6px;
+border:none;
+}
+
+.booking-row button{
+padding:14px 28px;
+font-size:18px;
+background:black;
+color:white;
+border:none;
+cursor:pointer;
+border-radius:6px;
+}
+
+.booking-row button:hover{
+background:gray;
+}
+/* INPUTS */
+#locationSelect,
+#time,
+#date{
+padding:12px;
+font-size:22px;
+border-radius:6px;
+border:none;
+}
+
+#locationSelect{
+width:340px;
+}
+
+#time,
+#date{
+width:260px;
+}
+
+#selectedLocationText{
+color:#f5eded;
+font-size:30px;
+font-weight:bold;
+}
+
+/* LOCATIONS */
+.locations{
+text-align:center;
+}
+
+.location-list button{
+background:#111;
+color:white;
+border:none;
+padding:14px 28px;
+margin:8px;
+font-size:20px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.location-list button:hover{
+background:#333;
+}
+
+.location-image img{
+width:100%;
+max-width:600px;
+border-radius:12px;
+margin-top:20px;
+}
+
+/* YOUR BOX */
+.your-box-section{
+background:#050505;
+}
+
+.your-box-grid{
+display:grid;
+grid-template-columns:repeat(6,1fr);
+gap:20px;
+}
+
+.your-box-card{
+background:#111;
+padding:15px;
+border-radius:12px;
+text-align:center;
+cursor:pointer;
+transition:0.3s;
+}
+
+.your-box-card:hover{
+transform:scale(1.04);
+}
+
+.your-box-card img{
+width:100%;
+height:150px;
+object-fit:cover;
+border-radius:8px;
+}
+
+.your-box-card p{
+font-family:"Public Sans",sans-serif;
+}
+
+/* PERSONAL TRAINERS */
+.pt{
+display:flex;
+gap:20px;
+justify-content:center;
+}
+
+.cardpt{
+width:300px;
+background:#111;
+border-radius:12px;
+overflow:hidden;
+text-align:center;
+}
+
+.cardpt img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.cardpt p{
+font-family:"Public Sans",sans-serif;
+font-size:16px;
+padding:10px;
+line-height:1.5;
+}
+
+.pt-book-btn{
+background:white;
+color:black;
+border:none;
+padding:14px 30px;
+font-size:18px;
+font-weight:bold;
+border-radius:8px;
+cursor:pointer;
+margin:18px 0;
+}
+
+.pt-book-btn:hover{
+background:#ddd;
+}
+
+
+/* MEALS */
+
+
+.meal-section{
+padding:70px 20px;
+text-align:center;
+}
+
+.meal-section p{
+font-size:18px;
+margin-bottom:25px;
+}
+
+.menu-btn{
+display:inline-block;
+padding:12px 28px;
+background:white;
+color:black;
+font-size:18px;
+font-weight:bold;
+border-radius:8px;
+text-decoration:none;
+cursor:pointer;
+margin-bottom:35px;
+}
+
+.meal{
+display:flex;
+gap:20px;
+justify-content:center;
+flex-wrap:wrap;
+margin-top:25px;
+}
+
+.cardmeal{
+width:320px;
+overflow:hidden;
+border-radius:10px;
+}
+
+.cardmeal img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:10px;
+}
+
+/* MENU POPUP */
+.menu-card{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.85);
+justify-content:center;
+align-items:center;
+z-index:99999;
+}
+
+.menu-choice{
+position:relative;
+}
+
+.menu-choice img{
+width:750px;
+max-width:90vw;
+max-height:85vh;
+object-fit:contain;
+border-radius:12px;
+}
+
+.close-menu{
+position:absolute;
+top:-18px;
+right:-18px;
+width:42px;
+height:42px;
+border-radius:50%;
+background:white;
+color:black;
+font-size:32px;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+z-index:100000;
+}
+
+/* PAYMENT */
+#paymentSection{
+text-align:center;
+margin-top:40px;
+}
+
+#paymentSection input{
+width:280px;
+padding:12px;
+margin:10px auto;
+display:block;
+border-radius:8px;
+border:none;
+}
+
+/* PT MODAL */
+.pt-modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.75);
+justify-content:center;
+align-items:center;
+z-index:99999;
+}
+
+.pt-modal-content{
+background:#080808;
+color:white;
+width:650px;
+padding:45px;
+border-radius:16px;
+text-align:center;
+position:relative;
+}
+
+.pt-modal-content input,
+.pt-modal-content select{
+width:100%;
+padding:15px;
+font-size:18px;
+margin-bottom:14px;
+border-radius:8px;
+border:none;
+}
+
+.close-pt{
+position:absolute;
+top:12px;
+right:18px;
+font-size:34px;
+cursor:pointer;
+}
+
+/* PROFILE MODAL */
+/* PROFILE MODAL */
+
+.profile-model{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.85);
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+.profile-card{
+background:#111;
+padding:45px;
+border-radius:20px;
+width:600px;
+max-width:90%;
+text-align:center;
+position:relative;
+box-shadow:0 10px 40px rgba(0,0,0,0.6);
+}
+
+/* TITLE */
+.profile-card h2{
+font-size:34px;
+margin-bottom:10px;
+}
+
+.profile-card h3{
+font-size:22px;
+margin-bottom:20px;
+}
+
+/* INPUTS */
+#loginSection input{
+width:100%;
+padding:14px;
+margin:10px 0;
+border-radius:8px;
+border:none;
+font-size:16px;
+}
+
+/* BUTTONS */
+#loginSection button{
+padding:12px 20px;
+margin:10px 5px;
+border-radius:8px;
+border:none;
+cursor:pointer;
+font-size:16px;
+}
+
+/* CLOSE BUTTON */
+.close-profile{
+position:absolute;
+top:15px;
+right:20px;
+font-size:30px;
+cursor:pointer;
+color:white;
+font-weight:bold;
+transition:0.3s;
+}
+
+.close-profile:hover{
+transform:scale(1.2);
+color:#ddd;
+}
+/* LOYALTY PAGE */
+#loyaltyPage{
+display:none;
+background:black;
+color:white;
+min-height:100vh;
+padding:80px 30px;
+}
+
+.loyalty-section{
+text-align:center;
+max-width:1100px;
+margin:auto;
+}
+
+.loyalty-levels{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+margin-top:40px;
+}
+
+.loyalty-card{
+background:#151515;
+padding:30px;
+border-radius:14px;
+width:280px;
+text-align:center;
+}
+
+.loyalty-card.bronze{
+border:2px solid #cd7f32;
+}
+
+.loyalty-card.silver{
+border:2px solid #c0c0c0;
+}
+
+.loyalty-card.gold{
+border:2px solid #ffd700;
+}
+
+.join-loyalty input{
+width:330px;
+padding:15px;
+margin:10px 0;
+font-size:18px;
+border-radius:8px;
+border:none;
+}
+
+.join-loyalty button,
+.back-btn{
+padding:15px 30px;
+background:white;
+color:black;
+border:none;
+border-radius:8px;
+font-size:18px;
+cursor:pointer;
+}
+
+/* ABOUT PAGE */
+.about-section{
+max-width:900px;
+margin:auto;
+}
+
+.about-section p,
+.about-section li{
+font-family:"Public Sans",sans-serif;
+font-size:20px;
+line-height:1.7;
+color:#d8d8d8;
+}
+
+/* CONTACT PAGE */
+.contact-section{
+max-width:600px;
+margin:auto;
+text-align:center;
+}
+
+.contact-section input,
+.contact-section textarea{
+width:100%;
+padding:14px;
+margin:10px 0;
+font-size:16px;
+border-radius:8px;
+border:none;
+}
+
+.contact-section textarea{
+height:120px;
+resize:none;
+}
+
+.contact-section button{
+background:white;
+color:black;
+padding:14px 28px;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+}
+
+/* FOOTER */
+.buttom{
+background:black;
+padding:60px 20px;
+color:white;
+}
+
+.buttom-container{
+display:flex;
+justify-content:space-between;
+align-items:flex-start;
+max-width:1100px;
+margin:auto;
+gap:40px;
+}
+
+.buttom-links,
+.buttom-footer{
+flex:1;
+font-size:14px;
+letter-spacing:1px;
+}
+
+.box-about{
+flex:2;
+text-align:center;
+}
+
+.box-about a{
+color:#ccc;
+text-decoration:none;
+}
+
+/* WHATSAPP */
+.whatsapp-btn{
+position:fixed;
+bottom:20px;
+right:20px;
+z-index:999;
+}
+
+.whatsapp-btn img{
+width:50px;
+height:50px;
+}
+
+/* MOBILE RESPONSIVE DESIGN */
+@media (max-width:768px){
+
+body{
+padding:0;
+overflow-x:hidden;
+}
+
+.navbar{
+position:relative;
+flex-direction:column;
+height:auto;
+padding:8px 0;
+}
+
+.logo img{
+max-width:150px;
+}
+
+.menu{
+width:100%;
+text-align:center;
+padding:8px 0;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:6px;
+}
+
+.menu a{
+font-size:16px;
+padding:6px 10px;
+}
+
+.book-btn{
+padding:10px 18px;
+}
+
+.booking-row{
+flex-direction:column;
+gap:12px;
+}
+
+#locationSelect,
+#time,
+#date{
+width:90%;
+}
+
+.booking-row button{
+width:90%;
+}
+
+.section{
+padding:45px 20px;
+}
+
+.img-section{
+height:600px;
+}
+
+.headline{
+top:40%;
+width:90%;
+}
+
+.headline h2{
+font-size:30px;
+line-height:1.1;
+}
+
+.headline p{
+font-size:30px;
+line-height:1.1;
+}
+
+.headline h3{
+font-size:20px;
+line-height:1.4;
+}
+
+#locationSelect,
+#time,
+#date{
+width:100%;
+max-width:320px;
+font-size:16px;
+}
+
+.your-box-grid{
+grid-template-columns:1fr;
+}
+
+.pt{
+flex-direction:column;
+align-items:center;
+}
+
+.cardpt{
+width:90%;
+}
+
+.meal{
+flex-direction:column;
+align-items:center;
+}
+
+.cardmeal{
+width:90%;
+}
+
+.loyalty-levels{
+flex-direction:column;
+align-items:center;
+}
+
+.loyalty-card{
+width:90%;
+}
+
+.pt-modal-content,
+.profile-card{
+width:90%;
+padding:30px;
+}
+
+.menu-choice img{
+width:90vw;
+max-height:80vh;
+}
+
+.close-menu{
+top:-15px;
+right:-10px;
+}
+
+.buttom-container{
+flex-direction:column;
+text-align:center;
+align-items:center;
+}
+
+}
